@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Колесо подарков StudyLink — Усть-Каменогорск</title>
+<meta name="claude:search" content="Новогодняя промо-страница курсов английского Study Link в Усть-Каменогорске. Посетитель крутит колесо подарков из шести секторов (скидки 5%, 10%, 15%, учебник, Powerbank, наушники), оставляет имя и номер и пишет в WhatsApp. Тёмно-синий фон, золотой обод, красная кнопка, похоже на колесо фортуны.">
+<meta name="description" content="Крутите колесо и заберите новогодний подарок от Study Link Усть-Каменогорск">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--ink:#fff;--mute:#a9b4d6;--gold:#f2c23e;--red:#d9253c;--card:#1f2c5c;--line:#34457f;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px);background:#0f1a46}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.45;min-height:100vh;
+background:radial-gradient(circle at 10% 20%,#fff3 1.5px,#0000 2px) 0 0/90px 110px,radial-gradient(circle at 60% 70%,#fff3 1.5px,#0000 2px) 0 0/130px 150px,linear-gradient(#1b3480 0,#142768 300px,#0f1a46 700px)}
+main{max-width:480px;margin:0 auto;padding:20px 16px 48px;text-align:center}
+.logo{font-weight:800;letter-spacing:.22em;font-size:28px}
+.logo span{color:var(--red)}
+.city{color:var(--mute);font-size:16px;margin:6px 0 22px}
+h1{font-size:34px;line-height:1.15;margin:0 0 14px}
+h1 em{color:var(--gold);font-style:normal}
+.lead{margin:0 0 20px;font-size:17px}
+.badge{display:inline-block;background:var(--red);font-weight:700;padding:10px 22px;border-radius:99px;font-size:17px}
+.wrap{position:relative;width:min(340px,88vw);aspect-ratio:1;margin:30px auto 26px}
+canvas{width:100%;height:100%;border-radius:50%;transition:transform 5.5s cubic-bezier(.12,.7,.1,1)}
+.ptr{position:absolute;top:-12px;left:50%;transform:translateX(-50%);width:0;height:0;border-left:18px solid transparent;border-right:18px solid transparent;border-top:34px solid var(--gold);z-index:2;filter:drop-shadow(0 3px 3px #0006)}
+.hub{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:64px;height:64px;border-radius:50%;background:var(--gold);border:6px solid #fff;display:grid;place-items:center;font-size:26px;z-index:1}
+button{font:inherit;cursor:pointer}
+.btn{background:var(--red);color:#fff;border:0;border-radius:99px;padding:18px 24px;font-weight:800;font-size:20px;width:100%;box-shadow:0 7px 0 #8d1626}
+.btn:active{transform:translateY(4px);box-shadow:0 3px 0 #8d1626}
+.btn:disabled{opacity:.6;cursor:default}
+.note{color:var(--mute);font-size:15px;margin-top:20px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:34px;text-align:left}
+.pz{background:#1f2f65;border:2px solid var(--line);border-radius:20px;padding:14px;display:flex;align-items:center;gap:12px;font-size:16px;min-height:64px}
+.pz.g{border-color:var(--gold);background:#2d3550}
+.pz i{font-style:normal;font-size:28px}
+.rules{background:var(--card);border-radius:24px;padding:20px 22px;margin-top:26px;text-align:left}
+.rules h3{margin:0 0 10px;font-size:22px}
+.rules ul{margin:0;padding-left:20px}
+.rules li{margin:4px 0}
+footer{margin-top:32px;color:var(--mute)}
+footer a{color:var(--gold);text-decoration:none;font-size:18px}
+.ov{position:fixed;inset:0;background:#050a1ec0;display:none;align-items:center;justify-content:center;padding:16px;z-index:10}
+.ov.on{display:flex}
+.modal{background:#16234f;border:2px solid var(--gold);border-radius:24px;padding:22px 20px;width:100%;max-width:400px;max-height:92vh;overflow:auto;text-align:left}
+.modal h2{margin:0 0 4px;text-align:center}
+.prize{background:#0f1a46;border:2px dashed var(--gold);border-radius:14px;padding:12px;text-align:center;font-weight:700;font-size:19px;margin:10px 0 14px}
+.lbl{font-size:14px;color:var(--mute);margin:12px 0 6px}
+input{width:100%;padding:13px;border-radius:12px;border:1px solid var(--line);background:#0f1a46;color:#fff;font:inherit}
+.opts{display:flex;gap:8px;flex-wrap:wrap}
+.opt{flex:1 1 auto;border:1px solid var(--line);background:#0f1a46;color:#fff;border-radius:12px;padding:10px 12px;font-size:14px}
+.opt.sel{background:var(--gold);color:#2a2000;border-color:var(--gold);font-weight:700}
+.err{color:#ff8da0;font-size:13px;min-height:18px;margin:6px 0}
+a.btn{display:block;text-decoration:none;margin-top:16px}
+</style>
+</head>
+<body>
+<main>
+  <div class="logo">STUDY <span>LINK</span></div>
+  <div class="city">📍 Усть-Каменогорск · курсы английского</div>
+  <h1>Новогоднее <em>колесо подарков</em></h1>
+  <p class="lead">Крутите колесо и заберите подарок от Study Link. Пустых секторов нет, подарок получит каждый.</p>
+  <div class="badge">🎄 Акция до 31 декабря</div>
+
+  <div class="wrap">
+    <div class="ptr"></div>
+    <canvas id="wheel" width="720" height="720"></canvas>
+    <div class="hub">🎁</div>
+  </div>
+  <button class="btn" id="spin">Посмотреть мой подарок</button>
+  <div class="note" id="note">Одна попытка на один номер телефона</div>
+
+  <div class="grid">
+    <div class="pz"><i>🏷️</i>Скидка 5% на обучение</div>
+    <div class="pz g"><i>🔋</i>Powerbank</div>
+    <div class="pz"><i>🏷️</i>Скидка 10% на обучение</div>
+    <div class="pz"><i>📚</i>Учебник в подарок</div>
+    <div class="pz"><i>🏷️</i>Скидка 15% на обучение</div>
+    <div class="pz g"><i>🎧</i>Беспроводные наушники</div>
+  </div>
+
+  <section class="rules">
+    <h3>Условия акции</h3>
+    <ul>
+      <li>Акция действует до 31 декабря.</li>
+      <li>Подарок и скидка действуют при оплате обучения до 31 декабря.</li>
+      <li>Одна попытка на один номер телефона.</li>
+      <li>Обучение для детей с 7 лет, подростков и взрослых.</li>
+      <li>Не суммируется с другими акциями.</li>
+      <li>Подарок не обменивается на деньги.</li>
+    </ul>
+  </section>
+  <footer>Study Link Усть-Каменогорск<br><a href="https://www.instagram.com/studylink.oskemen/" target="_blank" rel="noopener">@studylink.oskemen</a></footer>
+</main>
+
+<div class="ov" id="ov1"><div class="modal">
+  <h2>Поздравляем! 🎉</h2>
+  <div style="text-align:center;color:var(--mute)">Ваш подарок:</div>
+  <div class="prize" id="prize"></div>
+  <div class="lbl">Оставьте имя и номер, чтобы закрепить подарок за собой</div>
+  <input type="text" id="name" placeholder="Ваше имя" autocomplete="name">
+  <div style="height:8px"></div>
+  <input type="tel" id="phone" placeholder="+7 7XX XXX XX XX" autocomplete="tel">
+  <div class="lbl">Для кого обучение?</div>
+  <div class="opts" id="who">
+    <button type="button" class="opt" data-v="Ребёнок 7–12 лет">Ребёнок 7–12 лет</button>
+    <button type="button" class="opt" data-v="Подросток">Подросток</button>
+    <button type="button" class="opt" data-v="Взрослый">Взрослый</button>
+  </div>
+  <div class="err" id="err"></div>
+  <button class="btn" id="take">Забрать подарок</button>
+</div></div>
+
+<div class="ov" id="ov2"><div class="modal" style="text-align:center">
+  <h2>Подарок ваш! 🎁</h2>
+  <p style="color:var(--mute)">Сейчас откроется WhatsApp, отправьте сообщение, и администратор запишет вас на занятие.</p>
+  <a class="btn" id="wa" target="_blank" rel="noopener" href="#">Написать в WhatsApp</a>
+</div></div>
+
+<script>
+// Номер администратора Study Link Усть-Каменогорск (только цифры, с кодом страны)
+var WA_NUMBER="77003090569";
+var P=[
+ {s:"Учебник",e:"📚",f:"Учебник в подарок",c:"#b71c2f"},
+ {s:"Скидка 15%",e:"🏷️",f:"Скидка 15% на обучение",c:"#1f4fb8"},
+ {s:"Наушники",e:"🎧",f:"Беспроводные наушники",c:"#d9253c"},
+ {s:"Скидка 5%",e:"🏷️",f:"Скидка 5% на обучение",c:"#1f4fb8"},
+ {s:"Powerbank",e:"🔋",f:"Powerbank",c:"#d9253c"},
+ {s:"Скидка 10%",e:"🏷️",f:"Скидка 10% на обучение",c:"#123582"}
+];
+var cv=document.getElementById("wheel"),x=cv.getContext("2d"),N=P.length,A=2*Math.PI/N,C=360;
+function draw(){
+  x.clearRect(0,0,720,720);
+  x.beginPath();x.arc(C,C,C-2,0,7);x.fillStyle="#ffffff22";x.fill();
+  x.beginPath();x.arc(C,C,C-20,0,7);x.fillStyle="#f2c23e";x.fill();
+  for(var i=0;i<N;i++){
+    var a0=-Math.PI/2-A/2+i*A;
+    x.beginPath();x.moveTo(C,C);x.arc(C,C,C-44,a0,a0+A);x.closePath();
+    x.fillStyle=P[i].c;x.fill();x.strokeStyle="#f2c23e";x.lineWidth=4;x.stroke();
+    x.save();x.translate(C,C);x.rotate(i*A);
+    x.textAlign="center";x.fillStyle="#fff";
+    x.font="46px sans-serif";x.fillText(P[i].e,0,-238);
+    x.font="bold 33px system-ui,sans-serif";x.fillText(P[i].s,0,-185);
+    x.restore();
+  }
+}
+draw();
+var rot=0,busy=false,won=null,who="";
+function used(){try{return localStorage.getItem("sl_uk_used")==="1"}catch(e){return false}}
+function lock(){var b=document.getElementById("spin");b.disabled=true;document.getElementById("note").textContent="Ваша попытка уже использована"}
+if(used())lock();
+document.getElementById("spin").onclick=function(){
+  if(busy||used())return;busy=true;this.disabled=true;
+  var i=Math.floor(Math.random()*N);won=P[i];
+  rot=Math.ceil(rot/360)*360+360*6-i*(360/N);
+  cv.style.transform="rotate("+rot+"deg)";
+  setTimeout(function(){
+    document.getElementById("prize").textContent=won.f;
+    document.getElementById("ov1").classList.add("on");
+  },5700);
+};
+document.querySelectorAll("#who .opt").forEach(function(b){
+  b.onclick=function(){
+    document.querySelectorAll("#who .opt").forEach(function(o){o.classList.remove("sel")});
+    b.classList.add("sel");who=b.getAttribute("data-v");
+  };
+});
+document.getElementById("take").onclick=function(){
+  var n=document.getElementById("name").value.trim(),p=document.getElementById("phone").value.trim(),e=document.getElementById("err");
+  if(n.length<2){e.textContent="Введите имя";return}
+  if(p.replace(/\D/g,"").length<10){e.textContent="Введите корректный номер телефона";return}
+  if(!who){e.textContent="Выберите, для кого обучение";return}
+  e.textContent="";
+  try{localStorage.setItem("sl_uk_used","1")}catch(z){}
+  var m="Здравствуйте! Меня зовут "+n+". Выиграл(а) на колесе подарков Study Link Усть-Каменогорск: "+won.f+". Обучение для: "+who+". Мой номер: "+p+".";
+  document.getElementById("wa").href="https://wa.me/"+WA_NUMBER+"?text="+encodeURIComponent(m);
+  document.getElementById("ov1").classList.remove("on");
+  document.getElementById("ov2").classList.add("on");
+  lock();
+};
+</script>
+</body>
+</html>
